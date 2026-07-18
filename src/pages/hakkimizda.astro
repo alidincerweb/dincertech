@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import CTASection from '../components/ui/CTASection.astro';
+const blocks = [
+  [
+    'Misyonumuz',
+    'İşletmelerin teknoloji altyapısını güvenli, anlaşılır ve sürdürülebilir hale getirmek.',
+  ],
+  [
+    'Vizyonumuz',
+    'Teknik doğruluk ve şeffaf süreç yönetimiyle güvenilen bir teknoloji çözüm ortağı olmak.',
+  ],
+  [
+    'Değerlerimiz',
+    'Dürüst iletişim, ölçülebilir kalite, veri güvenliği, sürekli öğrenme ve sorumluluk.',
+  ],
+  [
+    'Hizmet anlayışımız',
+    'İhtiyacı dinler, mevcut yatırımı korur ve işletmenin gerçek önceliklerine göre çözüm üretiriz.',
+  ],
+  [
+    'Çalışma yaklaşımımız',
+    'Analiz, keşif, projelendirme, kontrollü kurulum, dokümantasyon ve devam eden destek.',
+  ],
+  [
+    'Neden DincerTech?',
+    'Altyapı, yazılım, güvenlik ve desteği tek çatı altında, açık sorumluluklarla yönetiriz.',
+  ],
+];
+---
+
+<BaseLayout
+  title="Hakkımızda | DincerTech"
+  description="DincerTech teknoloji yaklaşımı, misyonu, vizyonu ve hizmet anlayışı."
+  ><section class="section grid-bg">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Hakkımızda"
+        title="Teknolojiyi işiniz için güvenilir bir temele dönüştürüyoruz"
+        description="DincerTech, İzmir merkezli bir kurumsal bilişim çözüm ortağı olarak teknik ihtiyaçları iş hedefleriyle birlikte ele alır."
+      /><div class="blocks">
+        {
+          blocks.map((b) => (
+            <article class="card">
+              <>
+                <h2>{b[0]}</h2>
+                <p class="muted">{b[1]}</p>
+              </>
+            </article>
+          ))
+        }
+      </div><article class="surface partners">
+        <h2>İş ortaklarımız</h2><p class="muted">
+          Projelerde ihtiyaca uygun, lisanslı ve sürdürülebilir ürün ekosistemleriyle tarafsız
+          biçimde çalışırız. Marka seçimi teknik gereksinim ve toplam sahip olma maliyetine göre
+          yapılır.
+        </p>
+      </article>
+    </div>
+  </section><CTASection /></BaseLayout
+><style>
+  .blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .partners {
+    padding: 2rem;
+    margin-top: 1rem;
+    border-radius: 9px;
+  }
+</style>

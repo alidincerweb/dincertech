@@ -1,0 +1,32 @@
+---
+import { MessageCircle } from '@lucide/astro';
+import { company } from '../../data/company';
+const url = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage)}`;
+---
+
+<a class="wa mobile" href={url} aria-label="WhatsApp ile iletişim"><MessageCircle size={23} /></a>
+<style>
+  .wa {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(145deg, #1fbf75, #15965d);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(12, 95, 58, 0.28);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .wa:hover,
+  .wa:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(12, 95, 58, 0.34);
+  }
+</style>

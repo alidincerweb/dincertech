@@ -1,0 +1,106 @@
+---
+import { Phone } from '@lucide/astro';
+import Button from './Button.astro';
+import { company } from '../../data/company';
+---
+
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-panel">
+      <div>
+        <span class="eyebrow">Bir sonraki adım</span><h2>
+          Teknoloji Altyapınızı Birlikte Güçlendirelim
+        </h2><p>
+          İşletmenizin ihtiyaçlarına uygun, ölçeklenebilir ve güvenli teknoloji çözümlerini birlikte
+          planlayalım.
+        </p>
+      </div><div class="cta-actions">
+        <Button href="/iletisim">Teklif Al</Button><a
+          class="cta-phone"
+          href={`tel:${company.phone}`}><Phone size={18} />{company.phoneDisplay}</a
+        >
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-section {
+    background: #fff;
+  }
+  .cta-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: clamp(2.2rem, 5vw, 4rem);
+    color: #fff;
+    background: var(--brand-dark-navy);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  }
+  .cta-panel:after {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    right: -140px;
+    top: -180px;
+    border: 60px solid rgba(59, 130, 246, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-panel .eyebrow {
+    color: #67e8f9;
+  }
+  .cta-panel h2 {
+    max-width: 720px;
+    margin: 0.65rem 0;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+  .cta-panel p {
+    max-width: 680px;
+    margin: 0;
+    color: #cbd5e1;
+  }
+  .cta-actions {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.8rem;
+    min-width: 205px;
+  }
+  .cta-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+  @media (max-width: 800px) {
+    .cta-panel {
+      grid-template-columns: 1fr;
+    }
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cta-phone {
+      padding: 0.7rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .cta-actions {
+      display: grid;
+    }
+    .cta-panel {
+      border-radius: 12px;
+    }
+  }
+</style>

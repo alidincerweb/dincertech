@@ -1,0 +1,36 @@
+---
+import { Quote } from '@lucide/astro';
+const { item } = Astro.props;
+---
+
+<blockquote class="card testimonial-card">
+  <Quote size={28} stroke-width={1.6} /><p>“{item.quote}”</p><footer>
+    <b>{item.role}</b><span>{item.sector}</span>
+  </footer>
+</blockquote>
+<style>
+  .testimonial-card {
+    margin: 0;
+  }
+  .testimonial-card > svg {
+    color: #93c5fd;
+  }
+  .testimonial-card p {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+  }
+  .testimonial-card footer {
+    margin-top: 1.3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+  .testimonial-card footer b {
+    display: block;
+    color: var(--text);
+    font-size: 0.88rem;
+  }
+  .testimonial-card footer span {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+</style>

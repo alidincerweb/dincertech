@@ -1,0 +1,29 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+const sections = [
+  ['Kapsam', 'Bu koşullar DincerTech web sitesinin bilgilendirme amaçlı kullanımını düzenler.'],
+  [
+    'İçerik',
+    'Teknik içerikler genel bilgi niteliğindedir; belirli bir altyapı için keşif ve profesyonel değerlendirme gerekir.',
+  ],
+  ['Fikri haklar', 'Site tasarımı ve özgün içerikler izin alınmadan ticari amaçla çoğaltılamaz.'],
+  [
+    'Harici bağlantılar',
+    'Üçüncü taraf sitelerin içerik ve güvenliğinden DincerTech sorumlu değildir.',
+  ],
+  [
+    'Sorumluluk',
+    'Site kullanımından önce kullanıcı kendi sistem ve risk koşullarını değerlendirmelidir.',
+  ],
+  [
+    'Güncelleme',
+    'Koşullar ihtiyaç halinde güncellenebilir ve yayınlandığı tarihte yürürlüğe girer.',
+  ],
+];
+---
+
+<LegalPage
+  title="Kullanım Koşulları"
+  description="DincerTech web sitesi kullanım koşulları."
+  sections={sections}
+/>

@@ -1,0 +1,36 @@
+---
+import { Layers, ArrowUpRight } from '@lucide/astro';
+const { solution } = Astro.props;
+---
+
+<article class="card solution-card">
+  <span class="iconbox"><Layers size={23} stroke-width={1.8} /></span><h3>{solution.title}</h3><p
+    class="muted"
+  >
+    {solution.shortDescription}
+  </p><a href={`/cozumler/${solution.slug}`}>Çözümü inceleyin <ArrowUpRight size={16} /></a>
+</article>
+<style>
+  .solution-card {
+    display: flex;
+    min-height: 255px;
+    flex-direction: column;
+  }
+  .solution-card h3 {
+    margin: 1.15rem 0 0.5rem;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+  .solution-card p {
+    margin: 0 0 1.1rem;
+  }
+  .solution-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    color: var(--primary);
+    font-size: 0.87rem;
+    font-weight: 750;
+  }
+</style>

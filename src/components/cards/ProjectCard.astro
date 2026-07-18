@@ -1,0 +1,31 @@
+---
+const { project, categoryKey } = Astro.props;
+---
+
+<article class="card project-card" data-project-card data-category={categoryKey}>
+  <span class="eyebrow">{project.category}</span><h3>{project.title}</h3><p class="muted">
+    {project.shortDescription}
+  </p><div>
+    {project.technologies.slice(0, 3).map((x: string) => <span class="tag">{x}</span>)}
+  </div><a href={`/projeler/${project.slug}`} style="color:var(--primary-light)"
+    >Projeyi inceleyin →</a
+  >
+</article><style>
+  .project-card {
+    display: flex;
+    min-height: 260px;
+    flex-direction: column;
+  }
+  .project-card h3 {
+    color: var(--text);
+    line-height: 1.35;
+  }
+  .project-card a {
+    margin-top: auto;
+    color: var(--primary) !important;
+    font-weight: 700;
+  }
+  .tag {
+    margin: 0 0.3rem 0.9rem 0;
+  }
+</style>

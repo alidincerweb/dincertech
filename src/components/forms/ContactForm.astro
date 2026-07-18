@@ -1,0 +1,126 @@
+---
+import { services } from '../../data/services';
+const enabled = import.meta.env.PUBLIC_CONTACT_FORM_ENABLED === 'true';
+const inactiveMessage =
+  'İletişim formu şu anda aktif değildir. Lütfen WhatsApp, telefon veya e-posta üzerinden iletişime geçin.';
+---
+
+<form class="surface" data-contact-form novalidate>
+  <div class="grid">
+    <label
+      >Ad Soyad *<input class="field" name="name" required minlength="2" maxlength="100" /></label
+    ><label>Firma Adı<input class="field" name="company" maxlength="120" /></label><label
+      >Telefon *<input
+        class="field"
+        name="phone"
+        type="tel"
+        required
+        minlength="10"
+        maxlength="20"
+      /></label
+    ><label
+      >E-posta *<input class="field" name="email" type="email" required maxlength="160" /></label
+    >
+  </div><label
+    >İlgilenilen Hizmet<select class="field" name="service"
+      ><option value="">Seçiniz</option>{
+        services.map((s) => <option value={s.shortTitle}>{s.shortTitle}</option>)
+      }<option>Diğer</option></select
+    ></label
+  ><label
+    >Mesaj *<textarea class="field" name="message" rows="6" required minlength="10" maxlength="3000"
+    ></textarea></label
+  ><label class="consent"
+    ><input type="checkbox" name="consent" required /> KVKK Aydınlatma Metni’ni okudum ve iletişim amacıyla
+    verilerimin işlenmesini kabul ediyorum.</label
+  ><input class="honey" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" /><button
+    class="btn btn-primary"
+    type="submit"
+    disabled={!enabled}
+    aria-disabled={!enabled}>Mesajı Gönder</button
+  ><p class:list={['form-status', !enabled && 'inactive']} data-form-status aria-live="polite">
+    {!enabled && inactiveMessage}
+  </p>
+</form><script is:inline>
+  const formEnabled = document.querySelector('[data-contact-form] button')?.disabled === false;
+  document.querySelector('[data-contact-form]')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget,
+      status = form.querySelector('[data-form-status]'),
+      button = form.querySelector('button');
+    if (!formEnabled) return;
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      status.textContent = 'Lütfen zorunlu alanları doğru doldurun.';
+      status.style.color = 'var(--error)';
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Gönderiliyor…';
+    status.textContent = '';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      data.consent = data.consent === 'on';
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message);
+      if (!result.success) throw new Error(result.message);
+      status.textContent = result.message;
+      status.style.color = 'var(--success)';
+      form.reset();
+    } catch (error) {
+      status.textContent = error.message || 'Gönderim sırasında hata oluştu.';
+      status.style.color = 'var(--error)';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Mesajı Gönder';
+    }
+  });
+</script><style>
+  form {
+    padding: clamp(1.2rem, 4vw, 2rem);
+    border-radius: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  label {
+    margin-bottom: 1rem;
+  }
+  .consent {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+  }
+  .consent input {
+    margin-top: 0.35rem;
+  }
+  .honey {
+    position: absolute;
+    left: -9999px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: none;
+  }
+  .form-status {
+    min-height: 1.5rem;
+    margin: 0.8rem 0 0;
+  }
+  .form-status.inactive {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 600px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

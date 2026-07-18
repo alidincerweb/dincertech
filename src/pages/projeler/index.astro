@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import ProjectCard from '../../components/cards/ProjectCard.astro';
+import EmptyState from '../../components/ui/EmptyState.astro';
+import { projects } from '../../data/projects';
+
+const categories = ['Tümü', 'Altyapı', 'Güvenlik', 'Network', 'ERP', 'Bulut', 'Yazılım', 'Diğer'];
+const categoryKey = (value: string) =>
+  value
+    .trim()
+    .toLocaleLowerCase('tr-TR')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i')
+    .replace(/[^a-z0-9]+/g, '-');
+---
+
+<BaseLayout
+  title="Kurumsal Teknoloji Projeleri | DincerTech"
+  description="Network, güvenlik, ERP, bulut ve altyapı proje örnekleri."
+>
+  <section class="section grid-bg">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Projeler"
+        title="Planlanan, doğrulanan ve dokümante edilen uygulamalar"
+      />
+      <div class="filters" aria-label="Proje kategorileri">
+        {
+          categories.map((category, index) => (
+            <button
+              class="tag filter-button"
+              type="button"
+              data-project-filter={categoryKey(category)}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {category}
+            </button>
+          ))
+        }
+      </div>
+      <div class="cards" data-project-list>
+        {
+          projects.map((project) => (
+            <ProjectCard project={project} categoryKey={categoryKey(project.category)} />
+          ))
+        }
+      </div>
+      <div data-project-empty hidden aria-live="polite">
+        <EmptyState />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = [...document.querySelectorAll('[data-project-filter]')];
+    const cards = [...document.querySelectorAll('[data-project-card]')];
+    const empty = document.querySelector('[data-project-empty]');
+    const validKeys = new Set(buttons.map((button) => button.dataset.projectFilter));
+
+    const normalize = (value) =>
+      value
+        .trim()
+        .toLocaleLowerCase('tr-TR')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/ı/g, 'i')
+        .replace(/[^a-z0-9]+/g, '-');
+
+    const applyFilter = (requestedKey, updateUrl = true) => {
+      const normalizedKey = normalize(requestedKey || 'tumu');
+      const key = validKeys.has(normalizedKey) ? normalizedKey : 'tumu';
+      let visibleCount = 0;
+
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.projectFilter === key));
+      });
+      cards.forEach((card) => {
+        const visible = key === 'tumu' || card.dataset.category === key;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+      if (empty) empty.hidden = visibleCount > 0;
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (key === 'tumu') url.searchParams.delete('kategori');
+        else url.searchParams.set('kategori', key);
+        history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    };
+
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => applyFilter(button.dataset.projectFilter)),
+    );
+    applyFilter(new URLSearchParams(window.location.search).get('kategori') || 'tumu', false);
+  })();
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .filter-button {
+    background: var(--surface);
+    cursor: pointer;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .filter-button[aria-pressed='true'] {
+    color: var(--text);
+    background: var(--primary-dark);
+    border-color: var(--primary-light);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  [data-project-card][hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .filter-button {
+      transition: none;
+    }
+  }
+</style>

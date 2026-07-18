@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import '../styles/redesign.css';
+import SiteHeader from '../components/redesign/SiteHeader.astro';
+import SiteFooter from '../components/redesign/SiteFooter.astro';
+import CookieConsent from '../components/legal/CookieConsent.astro';
+import WhatsAppButton from '../components/contact/WhatsAppButton.astro';
+import QuickContactPanel from '../components/contact/QuickContactPanel.astro';
+import StructuredData from '../components/ui/StructuredData.astro';
+import MotionEffects from '../components/ui/MotionEffects.astro';
+import { company } from '../data/company';
+const {
+  title = 'DincerTech | Kurumsal Bilişim Çözümleri',
+  description = company.description,
+  image = '/og-image.png',
+  preloadImage,
+  type = 'website',
+  schema = [],
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, company.website);
+const socialImage = new URL(image, company.website);
+const socialImageIsDefault = image === '/og-image.png';
+const socialImageType = image.endsWith('.webp') ? 'image/webp' : 'image/png';
+const baseSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
+    name: company.name,
+    url: company.website,
+    email: company.email,
+    telephone: company.phone,
+    address: { '@type': 'PostalAddress', addressLocality: company.city, addressCountry: 'TR' },
+    areaServed: 'Türkiye',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: company.name,
+    url: company.website,
+  },
+];
+---
+
+<!doctype html>
+<html lang="tr">
+  <head
+    ><meta charset="UTF-8" /><meta name="viewport" content="width=device-width" /><meta
+      name="generator"
+      content={Astro.generator}
+    /><title>{title}</title><meta name="description" content={description} /><meta
+      name="robots"
+      content="index,follow"
+    /><link rel="canonical" href={canonical} />{
+      preloadImage && (
+        <link rel="preload" as="image" href={preloadImage} type="image/webp" fetchpriority="high" />
+      )
+    }<link rel="icon" href="/favicon.ico" sizes="32x32" /><link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    /><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" /><link
+      rel="manifest"
+      href="/manifest.webmanifest"
+    /><link
+      rel="alternate"
+      type="application/rss+xml"
+      title="DincerTech Bilgi Merkezi"
+      href="/rss.xml"
+    /><meta name="theme-color" content="#ffffff" /><meta property="og:type" content={type} /><meta
+      property="og:locale"
+      content="tr_TR"
+    /><meta property="og:site_name" content="DincerTech" /><meta
+      property="og:title"
+      content={title}
+    /><meta property="og:description" content={description} /><meta
+      property="og:url"
+      content={canonical}
+    /><meta property="og:image" content={socialImage} /><meta
+      property="og:image:type"
+      content={socialImageType}
+    /><meta property="og:image:width" content={socialImageIsDefault ? '1200' : '1600'} /><meta
+      property="og:image:height"
+      content={socialImageIsDefault ? '630' : '900'}
+    /><meta
+      name="twitter:card"
+      content="summary_large_image"
+    /><meta name="twitter:title" content={title} /><meta
+      name="twitter:description"
+      content={description}
+    /><meta name="twitter:image" content={socialImage} /><meta
+      property="og:image:alt"
+      content={title}
+    /></head
+  ><body id="top"
+    ><a class="skip" href="#main-content">İçeriğe geç</a><SiteHeader /><slot
+      name="viewport-overlay"
+    /><main id="main-content">
+      <slot />
+    </main><SiteFooter /><QuickContactPanel /><WhatsAppButton /><CookieConsent /><StructuredData
+      data={[...baseSchema, ...schema]}
+    /><MotionEffects /></body
+  >
+</html>

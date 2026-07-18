@@ -1,0 +1,39 @@
+---
+const { items = [] } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item: any) => (
+      <details>
+        <>
+          <summary>
+            {item.question}
+            <span aria-hidden="true">+</span>
+          </summary>
+          <p>{item.answer}</p>
+        </>
+      </details>
+    ))
+  }
+</div><style>
+  .faq details {
+    border-bottom: 1px solid var(--border);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .faq p {
+    color: var(--text-muted);
+    padding: 0 2rem 1.2rem 0;
+    margin: 0;
+  }
+  details[open] summary span {
+    transform: rotate(45deg);
+  }
+</style>

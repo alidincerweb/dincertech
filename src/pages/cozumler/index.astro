@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import SolutionCard from '../../components/cards/SolutionCard.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { solutions } from '../../data/solutions';
+---
+
+<BaseLayout
+  title="Kurumsal Teknoloji Çözümleri | DincerTech"
+  description="Bulut, network, güvenlik, yedekleme ve yönetilen IT çözümleri."
+  ><section class="section grid-bg">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Çözümler"
+        title="İş hedeflerine göre tasarlanan teknoloji mimarileri"
+      /><div class="cards">{solutions.map((s) => <SolutionCard solution={s} />)}</div>
+    </div>
+  </section><CTASection /></BaseLayout
+><style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1rem;
+  }
+</style>

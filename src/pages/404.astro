@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Sayfa Bulunamadı | DincerTech" description="Aradığınız sayfa bulunamadı."
+  ><section class="notfound grid-bg">
+    <div class="container">
+      <span class="eyebrow">404 · Bağlantı bulunamadı</span><h1 class="title">
+        Sayfa bulunamadı.
+      </h1><p class="muted">
+        Adres değişmiş, içerik kaldırılmış veya bağlantı hatalı olabilir.
+      </p><div>
+        <Button href="/">Ana sayfaya dön</Button>
+        <Button href="/hizmetler" variant="secondary">Hizmetleri incele</Button>
+        <Button href="/iletisim" variant="secondary">İletişime geç</Button>
+      </div>
+    </div>
+  </section></BaseLayout
+><style>
+  .notfound {
+    min-height: 70svh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+  }
+  .notfound p {
+    font-size: 1.1rem;
+  }
+  .notfound div div {
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+</style>

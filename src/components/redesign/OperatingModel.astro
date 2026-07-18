@@ -1,0 +1,209 @@
+---
+import { Search, ClipboardList, Settings, BadgeCheck, FileText, LifeBuoy } from '@lucide/astro';
+import { workingApproach } from '../../data/process';
+import { verifiedCompanyStats } from '../../data/company';
+const icons = [Search, ClipboardList, Settings, BadgeCheck, FileText, LifeBuoy];
+---
+
+<section class="ui-section operating">
+  <div class="ui-container">
+    <header class="ui-heading" data-reveal="up">
+      <span class="ui-kicker">Çalışma Modeli</span><h2>
+        Karmaşık teknolojiyi, net bir sürece dönüştürüyoruz.
+      </h2><p>
+        Her aşamada ne yaptığımızı, neden yaptığımızı ve sonraki adımı görünür kılan operasyon
+        disiplini.
+      </p>
+    </header><div class="process-rail" data-reveal-group>
+      {
+        workingApproach.map((step, index) => {
+          const Icon = icons[index];
+          return (
+            <article data-reveal="up">
+              <>
+                <div class="process-marker">
+                  <Icon size={20} />
+                </div>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </>
+            </article>
+          );
+        })
+      }
+    </div>{
+      verifiedCompanyStats.length > 0 && (
+        <div class="new-stats" data-reveal="scale">
+          <div>
+            <>
+              <span class="ui-kicker">Operasyon Standardı</span>
+              <h3>Ölçülebilir, izlenebilir ve sürekli geliştirilebilir teknoloji yönetimi.</h3>
+            </>
+          </div>
+          {verifiedCompanyStats.map((stat) => (
+            <article>
+              <>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+<style>
+  .operating {
+    color: #fff;
+    background:
+      radial-gradient(ellipse 48% 55% at 82% 18%, rgba(23, 105, 224, 0.12), transparent 72%),
+      #0b1729;
+  }
+  .operating .ui-heading h2 {
+    color: #fff;
+  }
+  .operating .ui-heading p {
+    color: #9eacbd;
+  }
+  .operating .ui-kicker {
+    color: #68a3fb;
+  }
+  .process-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+  }
+  .process-rail:before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    top: 27px;
+    height: 1px;
+    background: linear-gradient(90deg, #1769e0, #314259);
+  }
+  .process-rail article {
+    position: relative;
+    padding-right: 12px;
+  }
+  .process-marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    color: #fff;
+    background: #13233a;
+    border: 1px solid #31445f;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px #0b1729;
+    transition:
+      transform 0.2s,
+      background 0.2s;
+  }
+  .process-rail article:hover .process-marker {
+    transform: translateY(-3px);
+    background: #1769e0;
+  }
+  .process-rail article > span {
+    display: block;
+    margin-top: 28px;
+    color: #5796ef;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+  }
+  .process-rail h3 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 17px;
+  }
+  .process-rail p {
+    margin: 0;
+    color: #94a4b8;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .new-stats {
+    display: grid;
+    grid-template-columns: 1.8fr repeat(4, 1fr);
+    gap: 1px;
+    margin-top: 96px;
+    overflow: hidden;
+    background: #2b3b51;
+    border: 1px solid #2b3b51;
+    border-radius: 18px;
+  }
+  .new-stats > div,
+  .new-stats article {
+    padding: 28px;
+    background: #101f34;
+  }
+  .new-stats > div h3 {
+    max-width: 480px;
+    margin: 14px 0 0;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .new-stats article {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .new-stats article strong {
+    color: #72a9fa;
+    font-size: 32px;
+    letter-spacing: -0.04em;
+  }
+  .new-stats article span {
+    margin-top: 6px;
+    color: #9babbf;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  @media (max-width: 1000px) {
+    .process-rail {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 24px;
+    }
+    .process-rail:before {
+      display: none;
+    }
+    .new-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .new-stats > div {
+      grid-column: 1/-1;
+    }
+  }
+  @media (max-width: 580px) {
+    .process-rail {
+      grid-template-columns: 1fr;
+    }
+    .process-rail article {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 0 18px;
+    }
+    .process-marker {
+      grid-row: 1/4;
+    }
+    .process-rail article > span {
+      margin-top: 0;
+    }
+    .process-rail h3 {
+      margin: 5px 0;
+    }
+    .new-stats {
+      grid-template-columns: 1fr;
+    }
+    .new-stats > div {
+      grid-column: auto;
+    }
+  }
+</style>

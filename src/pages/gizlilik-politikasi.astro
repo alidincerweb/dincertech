@@ -1,0 +1,39 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+const sections = [
+  [
+    'Veri sorumlusu',
+    'DincerTech, bu bilgilendirme kapsamında iletişim kanalları üzerinden iletilen kişisel verilerin sorumlusudur.',
+  ],
+  [
+    'Toplanan veriler',
+    'İletişim formunda ad, firma, telefon, e-posta, ilgilenilen hizmet ve mesaj bilgileri toplanabilir.',
+  ],
+  [
+    'İşleme amaçları',
+    'Veriler talebi yanıtlamak, teklif hazırlamak, hizmet iletişimi kurmak ve güvenliği sağlamak amacıyla işlenir.',
+  ],
+  [
+    'Veri güvenliği',
+    'Yetkisiz erişimi azaltmak için teknik ve idari tedbirler uygulanır; gerekli olmayan veriler talep edilmez.',
+  ],
+  [
+    'Üçüncü taraflar',
+    'Barındırma ve e-posta sağlayıcıları gibi hizmetler, yalnız gerekli kapsamda veri işleyebilir.',
+  ],
+  [
+    'Haklarınız',
+    'Yürürlükteki mevzuat kapsamındaki bilgi alma, düzeltme, silme ve itiraz taleplerinizi iletişim adresimize iletebilirsiniz.',
+  ],
+  [
+    'Politika güncellemeleri',
+    'Teknik veya hukuki gerekliliklerle metin güncellenebilir; güncel sürüm bu sayfada yayımlanır.',
+  ],
+];
+---
+
+<LegalPage
+  title="Gizlilik Politikası"
+  description="DincerTech kişisel veri ve gizlilik bilgilendirmesi."
+  sections={sections}
+/>

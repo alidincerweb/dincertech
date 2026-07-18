@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+.browser-profile
+.chrome-*
+.edge-*
+*.png

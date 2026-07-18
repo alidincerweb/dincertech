@@ -1,0 +1,1662 @@
+---
+import {
+  Activity,
+  Archive,
+  ArrowRight,
+  ChartBar,
+  Blocks,
+  Check,
+  CircleCheck,
+  Cloud,
+  Database,
+  FileText,
+  Gauge,
+  GitBranch,
+  HardDrive,
+  Headphones,
+  KeyRound,
+  Layers,
+  LockKeyhole,
+  Mail,
+  MessageCircle,
+  Monitor,
+  Network,
+  Phone,
+  RefreshCw,
+  Route,
+  Server,
+  Settings,
+  ShieldCheck,
+  Users,
+  Wifi,
+  Workflow,
+} from '@lucide/astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import FAQAccordion from '../../components/ui/FAQAccordion.astro';
+import ProjectCard from '../../components/cards/ProjectCard.astro';
+import SolutionVisual from '../../components/solutions/SolutionVisual.astro';
+import { company } from '../../data/company';
+import { projects } from '../../data/projects';
+import { services, type Service } from '../../data/services';
+import type { SolutionIcon } from '../../data/solutions';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props as { service: Service };
+const relatedProjects = projects.filter((project) =>
+  service.relatedProjectSlugs.includes(project.slug),
+);
+const icons: Record<SolutionIcon, any> = {
+  activity: Activity,
+  archive: Archive,
+  'bar-chart': ChartBar,
+  blocks: Blocks,
+  'check-circle': CircleCheck,
+  cloud: Cloud,
+  database: Database,
+  'file-text': FileText,
+  gauge: Gauge,
+  'git-branch': GitBranch,
+  'hard-drive': HardDrive,
+  headphones: Headphones,
+  key: KeyRound,
+  layers: Layers,
+  lock: LockKeyhole,
+  mail: Mail,
+  monitor: Monitor,
+  network: Network,
+  refresh: RefreshCw,
+  route: Route,
+  server: Server,
+  settings: Settings,
+  shield: ShieldCheck,
+  users: Users,
+  wifi: Wifi,
+  workflow: Workflow,
+};
+const url = `${company.website}/hizmetler/${service.slug}`;
+const whatsappUrl = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`${service.title} hakkında bilgi almak istiyorum.`)}`;
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: company.website },
+      { '@type': 'ListItem', position: 2, name: 'Hizmetler', item: `${company.website}/hizmetler` },
+      { '@type': 'ListItem', position: 3, name: service.title, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.seoDescription,
+    serviceType: service.title,
+    url,
+    areaServed: [
+      { '@type': 'City', name: 'İzmir' },
+      { '@type': 'Country', name: 'Türkiye' },
+    ],
+    provider: { '@type': 'Organization', name: company.name, url: company.website },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faq.map((entry) => ({
+      '@type': 'Question',
+      name: entry.question,
+      acceptedAnswer: { '@type': 'Answer', text: entry.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={service.seoTitle} description={service.seoDescription} schema={schemas}>
+  <div class="service-page">
+    <section class="service-hero">
+      <div class="dots" aria-hidden="true"></div><div class="container">
+        <Breadcrumbs
+          items={[{ label: 'Hizmetler', href: '/hizmetler' }, { label: service.title }]}
+        />
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i>{service.eyebrow}</span><h1>{service.title}</h1><p>
+              {service.shortDescription}
+            </p>
+            <div class="actions">
+              <a class="button primary" href="/iletisim"
+                >Ücretsiz Keşif Talep Et <ArrowRight size="17" /></a
+              ><a class="button secondary" href={`tel:${company.phone}`}
+                ><Phone size="17" /> Bizi Arayın</a
+              >
+            </div>
+            <ul class="trust">
+              {
+                service.trustPoints.map((point) => (
+                  <li>
+                    <Check size="16" />
+                    {point}
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <SolutionVisual nodes={service.architecture.nodes} title={service.title} />
+        </div>
+      </div>
+    </section>
+
+    <section class="section intro">
+      <div class="container two-col">
+        <header class="section-head sticky">
+          <span>HİZMET YAKLAŞIMI</span><h2>Teknik hizmeti iş sonucuna dönüştürüyoruz</h2><p>
+            Ürün kurulumundan önce ihtiyacı, bağımlılıkları ve operasyon sorumluluğunu
+            netleştiriyoruz.
+          </p>
+        </header><div class="lead">
+          {service.description.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <header class="section-head center">
+          <span>HİZMET ÖZETİ</span><h2>Bu hizmet size ne sağlar?</h2><p>
+            Teknik kapsamı; süreklilik, güvenlik, performans ve yönetilebilirlik açısından somut iş
+            çıktılarıyla ilişkilendiriyoruz.
+          </p>
+        </header><div class="highlight-grid">
+          {
+            service.highlights.map((entry) => {
+              const Icon = icons[entry.icon];
+              return (
+                <article class="card highlight">
+                  <>
+                    <div class="icon">
+                      <Icon size="24" />
+                    </div>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.description}</p>
+                  </>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-head split">
+          <div><span>HİZMET KAPSAMI</span><h2>Uçtan uca, açık ve belgelenmiş kapsam</h2></div><p>
+            Her alt hizmet keşif bulguları, kabul kriterleri ve destek sorumluluğuyla birlikte
+            uygulanır.
+          </p>
+        </header><div class="scope-grid">
+          {
+            service.scope.map((entry, index) => {
+              const Icon = icons[entry.icon];
+              return (
+                <article class="card scope">
+                  <>
+                    <b>{String(index + 1).padStart(2, '0')}</b>
+                    <div class="icon small">
+                      <Icon size="20" />
+                    </div>
+                    <div>
+                      <>
+                        <h3>{entry.title}</h3>
+                        <p>{entry.description}</p>
+                      </>
+                    </div>
+                  </>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section architecture">
+      <div class="container architecture-grid">
+        <div>
+          <span class="light-label">TEKNİK MİMARİ</span><h2>{service.architecture.title}</h2><p>
+            {service.architecture.description}
+          </p><ul>
+            {
+              service.architecture.notes.map((note) => (
+                <li>
+                  <CircleCheck size="18" />
+                  {note}
+                </li>
+              ))
+            }
+          </ul><div class="outcome"><CircleCheck size="20" />{service.architecture.outcome}</div>
+        </div><SolutionVisual
+          nodes={service.architecture.nodes}
+          title={service.architecture.title}
+        />
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <header class="section-head center">
+          <span>ALT HİZMETLER VE MODÜLLER</span><h2>İhtiyaca göre birleşen hizmet modülleri</h2><p>
+            Her modülün ne sağladığını, hangi sorunu çözdüğünü ve kimler için uygun olduğunu açık
+            biçimde anlatıyoruz.
+          </p>
+        </header><div class="module-grid">
+          {
+            service.modules.map((module) => (
+              <article class="card module">
+                <>
+                  <h3>{module.title}</h3>
+                  <dl>
+                    <>
+                      <div>
+                        <>
+                          <dt>Ne sağlar?</dt>
+                          <dd>{module.what}</dd>
+                        </>
+                      </div>
+                      <div>
+                        <>
+                          <dt>Çözdüğü sorun</dt>
+                          <dd>{module.problem}</dd>
+                        </>
+                      </div>
+                      <div>
+                        <>
+                          <dt>Kimler için?</dt>
+                          <dd>{module.audience}</dd>
+                        </>
+                      </div>
+                      <div>
+                        <>
+                          <dt>Beklenen fayda</dt>
+                          <dd>{module.benefit}</dd>
+                        </>
+                      </div>
+                    </>
+                  </dl>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <header class="section-head split">
+          <div>
+            <span>UYGULAMA SENARYOLARI</span><h2>Gerçek kurumsal ihtiyaçlara uyarlanır</h2>
+          </div><p>
+            Hazır paket yerine lokasyon, kullanıcı, kritik servis ve risk toleransına göre çalışma
+            planı oluşturulur.
+          </p>
+        </header><div class="case-grid">
+          {
+            service.useCases.map((useCase) => (
+              <article class="card usecase">
+                <>
+                  <h3>{useCase.title}</h3>
+                  <div>
+                    <>
+                      <b>İhtiyaç</b>
+                      <p>{useCase.need}</p>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <b>Uygulanan yaklaşım</b>
+                      <p>{useCase.approach}</p>
+                    </>
+                  </div>
+                  <div class="result">
+                    <>
+                      <b>Beklenen fayda</b>
+                      <p>{useCase.outcome}</p>
+                    </>
+                  </div>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <header class="section-head center">
+          <span>İŞLETMEYE ETKİSİ</span><h2>Teknik yatırımın ölçülebilir faydaları</h2><p>
+            Altyapı değişikliklerini günlük operasyon, risk, kullanıcı deneyimi ve toplam sahip olma
+            maliyeti üzerinden değerlendiriyoruz.
+          </p>
+        </header><div class="benefit-grid">
+          {
+            service.benefits.map((entry) => {
+              const Icon = icons[entry.icon];
+              return (
+                <article class="card benefit">
+                  <>
+                    <Icon size="22" />
+                    <div>
+                      <>
+                        <h3>{entry.title}</h3>
+                        <p>{entry.description}</p>
+                      </>
+                    </div>
+                  </>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <header class="section-head center">
+          <span>ÇALIŞMA SÜRECİ</span><h2>Analizden sürdürülebilir desteğe</h2><p>
+            Her aşamanın teknik faaliyeti kadar teslim çıktısı ve doğrulama noktası da önceden
+            tanımlanır.
+          </p>
+        </header><ol>
+          {
+            service.process.map((step, index) => {
+              const Icon = icons[step.icon];
+              return (
+                <li>
+                  <>
+                    <div class="step-icon">
+                      <Icon size="19" />
+                    </div>
+                    <span>{index + 1}</span>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                    <b>{step.output}</b>
+                  </>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section comparison">
+      <div class="container">
+        <header class="section-head split">
+          <div><span>TEKNİK KARŞILAŞTIRMA</span><h2>{service.comparison.title}</h2></div><p>
+            Seçenekleri yalnızca fiyatla değil; kullanım, yönetim, büyüme ve süreklilik
+            gereksinimleriyle karşılaştırın.
+          </p>
+        </header><div
+          class="table-wrap"
+          tabindex="0"
+          aria-label={`${service.comparison.title} karşılaştırma tablosu`}
+        >
+          <table>
+            <thead
+              ><tr
+                ><th>Kriter</th>{service.comparison.columns.map((column) => <th>{column}</th>)}</tr
+              ></thead
+            ><tbody
+              >{
+                service.comparison.rows.map((row) => (
+                  <tr>
+                    <th>{row.criterion}</th>
+                    {row.values.map((value) => (
+                      <td>{value}</td>
+                    ))}
+                  </tr>
+                ))
+              }</tbody
+            >
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section support">
+      <div class="container support-grid">
+        <div>
+          <span>KURULUM SONRASI DESTEK</span><h2>Hizmet, teslim günü sona ermez</h2><p>
+            Kurulan yapının güncel, izlenebilir ve geri döndürülebilir kalması için bakım
+            sorumluluklarını açık bir operasyon modeline bağlıyoruz.
+          </p><a class="button support-button" href="/iletisim"
+            >Bakım planını görüşün <ArrowRight size="17" /></a
+          >
+        </div><div class="support-items">
+          {
+            service.support.map((entry) => {
+              const Icon = icons[entry.icon];
+              return (
+                <article>
+                  <>
+                    <Icon size="20" />
+                    <div>
+                      <>
+                        <h3>{entry.title}</h3>
+                        <p>{entry.description}</p>
+                      </>
+                    </div>
+                  </>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section technologies">
+      <div class="container tech-grid">
+        <header class="section-head">
+          <span>TEKNOLOJİ EKOSİSTEMİ</span><h2>Kullandığımız Teknolojiler ve Standartlar</h2><p>
+            Marka ortaklığı iddiasında bulunmadan, mevcut altyapıya ve teknik gereksinime uygun ürün
+            ve açık standartları değerlendiriyoruz.
+          </p>
+        </header><div class="tech-list">
+          {
+            service.technologies.map((entry) => (
+              <article>
+                <>
+                  <i />
+                  <div>
+                    <>
+                      <h3>{entry.name}</h3>
+                      <p>{entry.description}</p>
+                    </>
+                  </div>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section mistakes">
+      <div class="container">
+        <header class="section-head split">
+          <div><span>DİKKAT EDİLMESİ GEREKENLER</span><h2>Sık yapılan teknik hatalar</h2></div><p>
+            İlk kurulumda küçük görünen kararlar, büyüme veya arıza anında önemli operasyon
+            maliyetine dönüşebilir.
+          </p>
+        </header><div class="mistake-grid">
+          {
+            service.mistakes.map((entry, index) => (
+              <article>
+                <>
+                  <span>{index + 1}</span>
+                  <div>
+                    <>
+                      <h3>{entry.title}</h3>
+                      <p>{entry.description}</p>
+                    </>
+                  </div>
+                </>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    {
+      relatedProjects.length > 0 && (
+        <section class="section soft">
+          <div class="container">
+            <>
+              <header class="section-head split">
+                <>
+                  <div>
+                    <>
+                      <span>İLGİLİ PROJELER</span>
+                      <h2>Benzer ihtiyaçlar için uygulama örnekleri</h2>
+                    </>
+                  </div>
+                  <p>
+                    Gerçek müşteri adı paylaşmadan, teknik yaklaşımımızı ve proje kapsamını
+                    inceleyin.
+                  </p>
+                </>
+              </header>
+              <div class="project-grid">
+                {relatedProjects.map((project) => (
+                  <ProjectCard project={project} />
+                ))}
+              </div>
+            </>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section links">
+      <div class="container">
+        <div class="link-column">
+          <header><span>İLGİLİ ÇÖZÜMLER</span><h2>Hizmeti tamamlayan çözümler</h2></header><div>
+            {
+              service.relatedSolutions.map((entry) => (
+                <a href={entry.href}>
+                  <>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.description}</p>
+                    <ArrowRight size="17" />
+                  </>
+                </a>
+              ))
+            }
+          </div>
+        </div><div class="link-column">
+          <header><span>DİĞER HİZMETLER</span><h2>Birlikte planlanabilen hizmetler</h2></header><div
+          >
+            {
+              service.relatedServices.map((entry) => (
+                <a href={entry.href}>
+                  <>
+                    <h3>{entry.title}</h3>
+                    <p>{entry.description}</p>
+                    <ArrowRight size="17" />
+                  </>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quick">
+      <div class="container quick-grid">
+        <div>
+          <span>HIZLI TEKNİK ÖN GÖRÜŞME</span><h2>Kapsamı birlikte netleştirelim</h2><p>
+            Mevcut yapınızı ve öncelikli sorununuzu kısaca paylaşın. Uygun keşif ve çözüm
+            yaklaşımını belirleyelim.
+          </p>
+        </div><div class="quick-actions">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+            ><MessageCircle size="22" /><div>
+              <b>WhatsApp</b><span>Hızlıca mesaj gönderin</span>
+            </div></a
+          ><a href={`tel:${company.phone}`}
+            ><Phone size="22" /><div>
+              <b>{company.phoneDisplay}</b><span>Çalışma saatlerinde arayın</span>
+            </div></a
+          ><a href="/iletisim"
+            ><Mail size="22" /><div>
+              <b>Teklif formu</b><span>İhtiyacınızı ayrıntılı iletin</span>
+            </div></a
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="section blogs">
+      <div class="container">
+        <header class="section-head split">
+          <div><span>BİLGİ MERKEZİ</span><h2>Karar süreciniz için teknik rehberler</h2></div><p>
+            İlgili standartları, seçenekleri ve sık karşılaşılan riskleri daha ayrıntılı inceleyin.
+          </p>
+        </header><div class="blog-links">
+          {
+            service.relatedBlogs.map((entry) => (
+              <a href={entry.href}>
+                <>
+                  <FileText size="20" />
+                  <div>
+                    <>
+                      <h3>{entry.title}</h3>
+                      <p>{entry.description}</p>
+                    </>
+                  </div>
+                  <ArrowRight size="17" />
+                </>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container two-col">
+        <header class="section-head sticky">
+          <span>SIK SORULAN SORULAR</span><h2>Teklif öncesi merak edilenler</h2><p>
+            Keşif, maliyet, geçiş, güvenlik ve destek yaklaşımımızla ilgili soruları teknik ve
+            anlaşılır biçimde yanıtladık.
+          </p>
+        </header><FAQAccordion items={service.faq} />
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="cta">
+          <div>
+            <span>ÜCRETSİZ KEŞİF</span><h2>
+              {service.shortTitle} Altyapınızı Birlikte Planlayalım
+            </h2><p>
+              İşletmenizin mevcut yapısını analiz ederek ihtiyaçlarınıza uygun, güvenli ve
+              sürdürülebilir hizmet planını birlikte oluşturalım.
+            </p>
+          </div><div class="actions">
+            <a class="button white" href="/iletisim"
+              >Ücretsiz Keşif Talep Et <ArrowRight size="17" /></a
+            ><a class="button outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+              ><MessageCircle size="17" /> WhatsApp</a
+            ><a class="button outline" href={`tel:${company.phone}`}
+              ><Phone size="17" /> Bizi Arayın</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .service-page {
+    overflow: clip;
+    color: #0b1b37;
+  }
+  .service-hero {
+    position: relative;
+    padding: 1rem 0 6rem;
+    background:
+      radial-gradient(circle at 80% 32%, rgba(31, 111, 255, 0.14), transparent 30%),
+      linear-gradient(180deg, #f6faff, #fff);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    opacity: 0.4;
+    background-image: radial-gradient(#b7cbe6 0.8px, transparent 0.8px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(90deg, #000, transparent 55%);
+  }
+  .service-hero .container {
+    position: relative;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(520px, 1.12fr);
+    align-items: center;
+    gap: 4.2rem;
+    padding-top: 3rem;
+  }
+  .hero-copy h1 {
+    margin: 0.8rem 0 1.2rem;
+    color: #071b38;
+    font-size: clamp(2.8rem, 4.7vw, 4.9rem);
+    line-height: 1.01;
+    letter-spacing: -0.055em;
+  }
+  .hero-copy > p {
+    max-width: 650px;
+    margin: 0;
+    color: #52657e;
+    font-size: 1.08rem;
+    line-height: 1.78;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.72rem;
+    color: #145ee8;
+    border: 1px solid #d4e4fa;
+    border-radius: 999px;
+    background: #edf5ff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .eyebrow i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #1f6fff;
+    box-shadow: 0 0 0 4px rgba(31, 111, 255, 0.12);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+  }
+  .button {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 800;
+    transition:
+      transform 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+  .button:hover {
+    transform: translateY(-2px);
+  }
+  .primary {
+    color: #fff;
+    background: #145ee8;
+    box-shadow: 0 12px 24px rgba(20, 94, 232, 0.22);
+  }
+  .secondary {
+    color: #0a2145;
+    border-color: #cfdaea;
+    background: #fff;
+  }
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 1.2rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    color: #40546d;
+    list-style: none;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .trust li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .trust svg {
+    color: #1f6fff;
+  }
+  .section {
+    padding: 6.5rem 0;
+  }
+  .soft,
+  .faq-section {
+    background: #f5f8fc;
+  }
+  .section-head {
+    max-width: 680px;
+    margin-bottom: 2.8rem;
+  }
+  .section-head span,
+  .light-label,
+  .support > div > .container > div > span,
+  .technologies .section-head span,
+  .quick span,
+  .cta span {
+    color: #145ee8;
+    font-size: 0.71rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .section-head h2,
+  .architecture h2,
+  .support h2,
+  .technologies h2,
+  .quick h2,
+  .cta h2 {
+    margin: 0.65rem 0 0.85rem;
+    color: #0a2145;
+    font-size: clamp(2rem, 3.2vw, 3.15rem);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+  }
+  .section-head p,
+  .lead p {
+    color: #5b6d84;
+    line-height: 1.78;
+  }
+  .center {
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+  .split {
+    display: flex;
+    max-width: none;
+    align-items: end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .split > div {
+    max-width: 650px;
+  }
+  .split > p {
+    max-width: 520px;
+    margin: 0;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+    gap: 7rem;
+    align-items: start;
+  }
+  .sticky {
+    position: sticky;
+    top: 105px;
+    margin: 0;
+  }
+  .lead p {
+    margin: 0 0 1.25rem;
+    font-size: 1.07rem;
+  }
+  .lead p:first-child::first-letter {
+    float: left;
+    margin: 0.1rem 0.45rem 0 0;
+    color: #145ee8;
+    font-size: 3.6rem;
+    font-weight: 800;
+    line-height: 0.8;
+  }
+  .card {
+    border: 1px solid #dce5f0;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(15, 45, 85, 0.055);
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: #b7cff0;
+  }
+  .highlight-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .highlight {
+    min-height: 245px;
+    padding: 1.55rem;
+    border-radius: 17px;
+  }
+  .icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    place-items: center;
+    color: #1f6fff;
+    border: 1px solid #d7e6fb;
+    border-radius: 12px;
+    background: #eff6ff;
+    transition: transform 0.22s ease;
+  }
+  .card:hover .icon {
+    transform: scale(1.04);
+  }
+  .card h3 {
+    color: #0a2145;
+  }
+  .highlight h3 {
+    margin: 1.2rem 0 0.55rem;
+    font-size: 1rem;
+  }
+  .card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .scope {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    min-height: 175px;
+    padding: 1.35rem 2.6rem 1.35rem 1.35rem;
+    border-radius: 15px;
+  }
+  .scope > b {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    color: #c6d5e7;
+    font-size: 0.62rem;
+  }
+  .icon.small {
+    width: 43px;
+    height: 43px;
+  }
+  .scope h3 {
+    margin: 0.1rem 0 0.45rem;
+    font-size: 0.96rem;
+  }
+  .architecture {
+    color: #fff;
+    background: #06162f;
+  }
+  .architecture-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    align-items: center;
+    gap: 5rem;
+  }
+  .architecture h2,
+  .support h2,
+  .technologies h2,
+  .cta h2 {
+    color: #fff;
+  }
+  .architecture-grid > div > p {
+    color: #9fb1ca;
+    line-height: 1.8;
+  }
+  .light-label {
+    color: #55b2ff;
+  }
+  .architecture ul {
+    margin: 1.3rem 0;
+    padding: 0;
+    list-style: none;
+  }
+  .architecture li {
+    display: flex;
+    gap: 0.55rem;
+    margin: 0.65rem 0;
+    color: #b8c8dd;
+    font-size: 0.8rem;
+  }
+  .architecture li svg {
+    flex: none;
+    color: #46d581;
+  }
+  .outcome {
+    display: flex;
+    gap: 0.7rem;
+    padding: 1rem;
+    color: #d4e6ff;
+    border: 1px solid rgba(83, 149, 242, 0.25);
+    border-radius: 12px;
+    background: rgba(31, 111, 255, 0.1);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  .outcome svg {
+    flex: none;
+    color: #46d581;
+  }
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .module {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+  .module h3 {
+    margin: 0 0 1rem;
+  }
+  .module dl {
+    margin: 0;
+  }
+  .module dl div {
+    padding: 0.75rem 0;
+    border-top: 1px solid #e6edf5;
+  }
+  .module dt {
+    color: #145ee8;
+    font-size: 0.64rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .module dd {
+    margin: 0.28rem 0 0;
+    color: #617187;
+    font-size: 0.77rem;
+    line-height: 1.55;
+  }
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .usecase {
+    padding: 1.55rem;
+    border-radius: 16px;
+  }
+  .usecase h3 {
+    margin: 0 0 1.1rem;
+  }
+  .usecase > div {
+    padding: 0.8rem 0;
+    border-top: 1px solid #e5edf5;
+  }
+  .usecase b {
+    color: #29425f;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .usecase .result {
+    margin-top: 0.2rem;
+    padding: 0.9rem;
+    border: 0;
+    border-radius: 10px;
+    background: #f1f7ff;
+  }
+  .usecase .result b {
+    color: #145ee8;
+  }
+  .benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .benefit {
+    display: flex;
+    gap: 0.9rem;
+    min-height: 175px;
+    padding: 1.25rem;
+    border-radius: 15px;
+  }
+  .benefit > svg {
+    flex: none;
+    margin-top: 0.2rem;
+    color: #1f6fff;
+  }
+  .benefit h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.9rem;
+  }
+  .process {
+    background: linear-gradient(180deg, #fff, #f5f8fc);
+  }
+  .process ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.8rem;
+    margin: 4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .process ol:before {
+    position: absolute;
+    top: 25px;
+    left: 8%;
+    right: 8%;
+    border-top: 1px dashed #9cbce7;
+    content: '';
+  }
+  .process li {
+    position: relative;
+    text-align: center;
+  }
+  .step-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 1rem;
+    place-items: center;
+    color: #fff;
+    border: 6px solid #f7fafe;
+    border-radius: 50%;
+    background: #145ee8;
+    box-shadow: 0 0 0 1px #bdd2ee;
+  }
+  .process li > span {
+    position: absolute;
+    top: -1rem;
+    right: calc(50% - 30px);
+    color: #8aa6c8;
+    font-size: 0.58rem;
+    font-weight: 800;
+  }
+  .process h3 {
+    color: #0a2145;
+    font-size: 0.82rem;
+  }
+  .process p {
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1.55;
+  }
+  .process li > b {
+    display: block;
+    color: #145ee8;
+    font-size: 0.62rem;
+    line-height: 1.45;
+  }
+  .comparison {
+    background: #fff;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid #dce5f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 35px rgba(15, 45, 85, 0.06);
+  }
+  table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th,
+  td {
+    padding: 1.05rem 1.2rem;
+    border-bottom: 1px solid #e4ebf3;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  thead th {
+    color: #fff;
+    background: #0a2145;
+    font-size: 0.72rem;
+  }
+  tbody th {
+    color: #0a2145;
+    background: #f7f9fc;
+  }
+  tbody td {
+    color: #5d6e84;
+  }
+  .support {
+    color: #fff;
+    background: linear-gradient(135deg, #071a37, #0d3267);
+  }
+  .support-grid {
+    display: grid;
+    grid-template-columns: 0.67fr 1.33fr;
+    align-items: center;
+    gap: 5rem;
+  }
+  .support-grid > div:first-child > p {
+    color: #aebfd5;
+    line-height: 1.75;
+  }
+  .support-button {
+    margin-top: 1rem;
+    color: #071a37;
+    background: #fff;
+  }
+  .support-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .support-items article {
+    display: flex;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid rgba(137, 179, 235, 0.18);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .support-items svg {
+    flex: none;
+    color: #59b9ff;
+  }
+  .support-items h3 {
+    margin: 0 0 0.3rem;
+    color: #fff;
+    font-size: 0.8rem;
+  }
+  .support-items p {
+    margin: 0;
+    color: #9db0c9;
+    font-size: 0.68rem;
+    line-height: 1.5;
+  }
+  .technologies {
+    color: #fff;
+    background: #06162f;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 6rem;
+  }
+  .technologies .section-head {
+    margin: 0;
+  }
+  .technologies .section-head span {
+    color: #55b2ff;
+  }
+  .technologies .section-head p {
+    color: #9eb0c8;
+  }
+  .tech-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  .tech-list article {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid rgba(130, 173, 232, 0.18);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .tech-list i {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.35rem;
+    border-radius: 50%;
+    background: #23b5d3;
+    box-shadow: 0 0 10px rgba(35, 181, 211, 0.6);
+  }
+  .tech-list h3 {
+    margin: 0 0 0.25rem;
+    color: #fff;
+    font-size: 0.79rem;
+  }
+  .tech-list p {
+    margin: 0;
+    color: #98abc4;
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+  .mistakes {
+    background: #fff7f5;
+  }
+  .mistake-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .mistake-grid article {
+    display: flex;
+    gap: 1rem;
+    padding: 1.3rem;
+    border: 1px solid #f0dcd6;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .mistake-grid article > span {
+    display: grid;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: #b4533d;
+    border-radius: 9px;
+    background: #fff0eb;
+    font-size: 0.67rem;
+    font-weight: 800;
+  }
+  .mistake-grid h3 {
+    margin: 0.1rem 0 0.4rem;
+    color: #572b24;
+    font-size: 0.87rem;
+  }
+  .mistake-grid p {
+    margin: 0;
+    color: #80645f;
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .links .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .link-column header span,
+  .blogs .section-head span {
+    color: #145ee8;
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+  }
+  .link-column header h2 {
+    margin: 0.5rem 0 1.5rem;
+    color: #0a2145;
+    font-size: 1.7rem;
+  }
+  .link-column > div {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .link-column a {
+    position: relative;
+    padding: 1.2rem 3rem 1.2rem 1.2rem;
+    border: 1px solid #dce5f0;
+    border-radius: 13px;
+    background: #fff;
+  }
+  .link-column h3 {
+    margin: 0 0 0.3rem;
+    color: #0a2145;
+    font-size: 0.87rem;
+  }
+  .link-column p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.73rem;
+    line-height: 1.5;
+  }
+  .link-column a > svg {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    color: #145ee8;
+    transform: translateY(-50%);
+  }
+  .quick {
+    padding: 0 0 6rem;
+  }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 4rem;
+    padding: 2.5rem;
+    border: 1px solid #d9e5f3;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f4f8fe, #fff);
+    box-shadow: 0 18px 40px rgba(15, 45, 85, 0.07);
+  }
+  .quick h2 {
+    margin: 0.5rem 0 0.7rem;
+    font-size: 2rem;
+  }
+  .quick p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.7;
+  }
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+  }
+  .quick-actions a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1rem;
+    color: #0a2145;
+    border: 1px solid #d7e3f2;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .quick-actions svg {
+    flex: none;
+    color: #145ee8;
+  }
+  .quick-actions b,
+  .quick-actions span {
+    display: block;
+  }
+  .quick-actions b {
+    font-size: 0.77rem;
+  }
+  .quick-actions span {
+    margin-top: 0.2rem;
+    color: #718198;
+    font-size: 0.59rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .blog-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .blog-links a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.8rem;
+    padding: 1.2rem;
+    border: 1px solid #dce5f0;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .blog-links svg {
+    color: #145ee8;
+  }
+  .blog-links h3 {
+    margin: 0 0 0.4rem;
+    color: #0a2145;
+    font-size: 0.85rem;
+  }
+  .blog-links p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+  .faq-section .two-col :global(.faq) {
+    border-top: 1px solid #d8e2ee;
+  }
+  .faq-section .two-col :global(.faq details) {
+    padding: 0 1.1rem;
+    border: 1px solid #dce5f0;
+    border-top: 0;
+    background: #fff;
+  }
+  .final-cta {
+    padding: 0 0 6.5rem;
+    background: #f5f8fc;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 3rem;
+    color: #fff;
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 92% 8%, rgba(56, 135, 255, 0.5), transparent 30%),
+      linear-gradient(135deg, #06162f, #0a2a59);
+    box-shadow: 0 25px 55px rgba(6, 22, 47, 0.18);
+  }
+  .cta > div:first-child {
+    max-width: 650px;
+  }
+  .cta p {
+    margin: 0;
+    color: #b7c7dc;
+    line-height: 1.7;
+  }
+  .cta .actions {
+    flex: none;
+    max-width: 430px;
+    margin: 0;
+  }
+  .white {
+    color: #0a2145;
+    background: #fff;
+  }
+  .outline {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.07);
+  }
+  @media (max-width: 1150px) {
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .highlight-grid,
+    .benefit-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .module-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .architecture-grid,
+    .support-grid,
+    .tech-grid {
+      gap: 3rem;
+    }
+    .quick-grid {
+      grid-template-columns: 1fr;
+    }
+    .cta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .cta .actions {
+      max-width: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .hero-grid,
+    .two-col,
+    .architecture-grid,
+    .support-grid,
+    .tech-grid {
+      grid-template-columns: 1fr;
+    }
+    .sticky {
+      position: static;
+    }
+    .two-col {
+      gap: 2.5rem;
+    }
+    .split {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .process ol {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+    .process ol:before {
+      top: 0;
+      bottom: 0;
+      left: 25px;
+      right: auto;
+      border-top: 0;
+      border-left: 1px dashed #9cbce7;
+    }
+    .process li {
+      display: grid;
+      grid-template-columns: 50px 1fr;
+      column-gap: 1rem;
+      text-align: left;
+    }
+    .step-icon {
+      grid-row: 1 / span 4;
+      margin: 0;
+    }
+    .process li > span {
+      display: none;
+    }
+    .process h3 {
+      margin: 0.2rem 0;
+    }
+    .process p {
+      margin: 0.2rem 0;
+    }
+    .process li > b {
+      margin-bottom: 1.3rem;
+    }
+    .quick-actions {
+      grid-template-columns: 1fr;
+    }
+    .links .container {
+      grid-template-columns: 1fr;
+    }
+    .blog-links {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 650px) {
+    .section {
+      padding: 4.5rem 0;
+    }
+    .service-hero {
+      padding-bottom: 4rem;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 12vw, 3.6rem);
+    }
+    .hero-copy > p {
+      font-size: 1rem;
+    }
+    .actions .button {
+      width: 100%;
+    }
+    .trust {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .highlight-grid,
+    .scope-grid,
+    .module-grid,
+    .case-grid,
+    .benefit-grid,
+    .support-items,
+    .tech-list,
+    .mistake-grid,
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+    .scope {
+      min-height: auto;
+    }
+    .highlight {
+      min-height: auto;
+    }
+    .quick-grid {
+      padding: 1.5rem;
+    }
+    .cta {
+      padding: 2rem 1.25rem;
+      border-radius: 18px;
+    }
+    .cta .actions,
+    .cta .button {
+      width: 100%;
+    }
+    .section-head h2,
+    .architecture h2,
+    .support h2,
+    .technologies h2 {
+      font-size: 2rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .card,
+    .icon {
+      transition: none;
+    }
+    .button:hover,
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>

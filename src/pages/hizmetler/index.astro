@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/cards/ServiceCard.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { services } from '../../data/services';
+---
+
+<BaseLayout
+  title="Hizmetler | DincerTech"
+  description="İzmir bilişim firması DincerTech kurumsal teknoloji hizmetleri."
+  ><section class="section grid-bg">
+    <div class="container">
+      <SectionHeading
+        eyebrow="Hizmetler"
+        title="Uçtan uca kurumsal teknoloji hizmetleri"
+        description="Altyapınızı planlar, kurar, güvence altına alır ve sürdürülebilir biçimde destekleriz."
+      /><div class="list">{services.map((s) => <ServiceCard service={s} />)}</div>
+    </div>
+  </section><CTASection /></BaseLayout
+><style>
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+</style>

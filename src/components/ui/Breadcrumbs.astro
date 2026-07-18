@@ -1,0 +1,24 @@
+---
+const { items = [] } = Astro.props;
+---
+
+<nav aria-label="İçerik yolu" class="crumbs">
+  <a href="/">Ana Sayfa</a>{
+    items.map((item: any) => (
+      <>
+        <span aria-hidden="true"> / </span>
+        {item.href ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </>
+    ))
+  }
+</nav><style>
+  .crumbs {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+</style>

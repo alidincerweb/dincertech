@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.dincertech.com/sitemap-index.xml
+# RSS: https://www.dincertech.com/rss.xml

@@ -1,0 +1,74 @@
+---
+import {
+  Factory,
+  Truck,
+  HardHat,
+  HeartPulse,
+  Scale,
+  Calculator,
+  ShoppingBag,
+  GraduationCap,
+  BriefcaseBusiness,
+  Handshake,
+} from '@lucide/astro';
+const { sector } = Astro.props;
+const iconMap: Record<string, typeof Factory> = {
+  Üretim: Factory,
+  Lojistik: Truck,
+  İnşaat: HardHat,
+  Sağlık: HeartPulse,
+  Hukuk: Scale,
+  Muhasebe: Calculator,
+  Perakende: ShoppingBag,
+  Eğitim: GraduationCap,
+  KOBİ: BriefcaseBusiness,
+  'Profesyonel hizmet firmaları': Handshake,
+};
+const Icon = iconMap[sector] ?? BriefcaseBusiness;
+---
+
+<article class="sector-card">
+  <span class="sector-icon"><Icon size={27} stroke-width={1.7} /></span><h3>
+    {sector === 'Profesyonel hizmet firmaları' ? 'Profesyonel Hizmetler' : sector}
+  </h3>
+</article>
+<style>
+  .sector-card {
+    display: flex;
+    min-height: 168px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.35rem;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s ease,
+      border-color 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+  .sector-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+  }
+  .sector-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    color: var(--primary);
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+  }
+  .sector-card h3 {
+    margin: 1rem 0 0;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+</style>

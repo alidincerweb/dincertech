@@ -1,0 +1,76 @@
+---
+const { inverse = false } = Astro.props;
+---
+
+<a class:list={['new-brand', inverse && 'inverse']} href="/" aria-label="DincerTech ana sayfa">
+  <svg viewBox="0 0 60 48" aria-hidden="true">
+    <path
+      class="mark-d"
+      fill-rule="evenodd"
+      d="M1 6h14.2C25.4 6 31 12.8 31 24s-5.7 18-15.8 18H1V6Zm9 8v20h4.6c5.1 0 7.7-3.4 7.7-10s-2.6-10-7.7-10H10Z"
+    ></path>
+    <path class="mark-t" d="M33 6h24v8h-7.5v28h-9V14H33V6Z"></path>
+  </svg>
+  <span><b>Dincer</b><strong>Tech</strong></span>
+</a>
+<style>
+  .new-brand {
+    --logo-blue: #2563eb;
+    --logo-navy: #163b7a;
+    --logo-ink: #102a5e;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex: none;
+  }
+  .new-brand svg {
+    width: 50px;
+    height: 40px;
+    overflow: visible;
+  }
+  .mark-d {
+    fill: var(--logo-blue);
+  }
+  .mark-t {
+    fill: var(--logo-navy);
+  }
+  .new-brand span {
+    font-size: 21px;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .new-brand b,
+  .new-brand strong {
+    font-weight: 790;
+  }
+  .new-brand b {
+    color: var(--logo-ink);
+  }
+  .new-brand strong {
+    color: var(--logo-blue);
+  }
+  .inverse .mark-d {
+    fill: #60a5fa;
+  }
+  .inverse .mark-t {
+    fill: #eaf2ff;
+  }
+  .inverse b {
+    color: #fff;
+  }
+  .inverse strong {
+    color: #60a5fa;
+  }
+  @media (max-width: 420px) {
+    .new-brand svg {
+      width: 45px;
+      height: 36px;
+    }
+    .new-brand {
+      gap: 12px;
+    }
+    .new-brand span {
+      font-size: 19px;
+    }
+  }
+</style>

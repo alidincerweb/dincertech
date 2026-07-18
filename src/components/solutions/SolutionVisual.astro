@@ -1,0 +1,330 @@
+---
+import {
+  Activity,
+  Archive,
+  ChartBar,
+  Blocks,
+  CircleCheck,
+  Cloud,
+  Database,
+  FileText,
+  Gauge,
+  GitBranch,
+  HardDrive,
+  Headphones,
+  KeyRound,
+  Layers,
+  LockKeyhole,
+  Mail,
+  Monitor,
+  Network,
+  RefreshCw,
+  Route,
+  Server,
+  Settings,
+  ShieldCheck,
+  Users,
+  Wifi,
+  Workflow,
+} from '@lucide/astro';
+import type { ArchitectureNode, SolutionIcon } from '../../data/solutions';
+
+const {
+  nodes,
+  title,
+  compact = false,
+} = Astro.props as {
+  nodes: ArchitectureNode[];
+  title: string;
+  compact?: boolean;
+};
+
+const icons: Record<SolutionIcon, any> = {
+  activity: Activity,
+  archive: Archive,
+  'bar-chart': ChartBar,
+  blocks: Blocks,
+  'check-circle': CircleCheck,
+  cloud: Cloud,
+  database: Database,
+  'file-text': FileText,
+  gauge: Gauge,
+  'git-branch': GitBranch,
+  'hard-drive': HardDrive,
+  headphones: Headphones,
+  key: KeyRound,
+  layers: Layers,
+  lock: LockKeyhole,
+  mail: Mail,
+  monitor: Monitor,
+  network: Network,
+  refresh: RefreshCw,
+  route: Route,
+  server: Server,
+  settings: Settings,
+  shield: ShieldCheck,
+  users: Users,
+  wifi: Wifi,
+  workflow: Workflow,
+};
+---
+
+<div
+  class:list={['solution-visual', { compact }]}
+  role="img"
+  aria-label={`${title} teknik mimari görseli`}
+>
+  <div class="visual-topbar">
+    <div><span></span><span></span><span></span></div>
+    <p>ÇÖZÜM MİMARİSİ</p>
+    <span class="online"><i></i> İzleniyor</span>
+  </div>
+  <div class="visual-grid" aria-hidden="true">
+    {
+      nodes.map((node, index) => {
+        const Icon = icons[node.icon];
+        return (
+          <div class="visual-node">
+            <span class="node-index">0{index + 1}</span>
+            <div class="node-icon">
+              <Icon size={compact ? 19 : 22} stroke-width="1.8" />
+            </div>
+            <strong>{node.label}</strong>
+            <small>{node.detail}</small>
+          </div>
+        );
+      })
+    }
+  </div>
+  <div class="visual-status" aria-hidden="true">
+    <div><Activity size="16" /><span><b>99.9%</b> erişilebilirlik hedefi</span></div>
+    <div class="status-bars"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<style>
+  .solution-visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 470px;
+    padding: 1.15rem;
+    color: #fff;
+    border: 1px solid rgba(104, 165, 255, 0.22);
+    border-radius: 24px;
+    background:
+      radial-gradient(circle at 86% 8%, rgba(31, 111, 255, 0.34), transparent 31%),
+      linear-gradient(145deg, #0d2b55 0%, #06162f 58%, #071d3d 100%);
+    box-shadow: 0 30px 70px rgba(6, 22, 47, 0.25);
+  }
+  .solution-visual::before {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(81, 145, 240, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(81, 145, 240, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    content: '';
+    pointer-events: none;
+  }
+  .visual-topbar,
+  .visual-grid,
+  .visual-status {
+    position: relative;
+    z-index: 1;
+  }
+  .visual-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0.2rem 1rem;
+    border-bottom: 1px solid rgba(129, 174, 238, 0.16);
+  }
+  .visual-topbar > div {
+    display: flex;
+    gap: 5px;
+  }
+  .visual-topbar > div span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #385b8b;
+  }
+  .visual-topbar > div span:first-child {
+    background: #1f6fff;
+  }
+  .visual-topbar p {
+    margin: 0;
+    color: #b9cbe4;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+  }
+  .online {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #cdebd7;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .online i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+  .visual-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 345px;
+  }
+  .visual-node {
+    position: relative;
+    grid-column: span 2;
+    min-width: 0;
+    padding: 1rem 0.72rem;
+    text-align: center;
+    border: 1px solid rgba(117, 169, 239, 0.2);
+    border-radius: 14px;
+    background: linear-gradient(160deg, rgba(25, 65, 116, 0.88), rgba(7, 27, 57, 0.8));
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+  .visual-node:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .visual-node:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+  .visual-node:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: -0.75rem;
+    width: 0.85rem;
+    border-top: 1px dashed #3887ff;
+    content: '';
+  }
+  .visual-node:nth-child(3)::after {
+    display: none;
+  }
+  .node-index {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.55rem;
+    color: #6383ad;
+    font-size: 0.57rem;
+    font-weight: 800;
+  }
+  .node-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 0.65rem;
+    color: #70c4ff;
+    border: 1px solid rgba(56, 135, 255, 0.35);
+    border-radius: 12px;
+    background: rgba(31, 111, 255, 0.14);
+  }
+  .visual-node strong {
+    display: block;
+    color: #f5f9ff;
+    font-size: 0.78rem;
+  }
+  .visual-node small {
+    display: block;
+    overflow: hidden;
+    margin-top: 0.25rem;
+    color: #8ea6c7;
+    font-size: 0.62rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .visual-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(117, 169, 239, 0.16);
+    border-radius: 12px;
+    background: rgba(5, 19, 42, 0.64);
+  }
+  .visual-status > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #55b2ff;
+  }
+  .visual-status span {
+    color: #91a8c7;
+    font-size: 0.66rem;
+  }
+  .visual-status b {
+    color: #fff;
+  }
+  .status-bars {
+    display: flex;
+    align-items: end;
+    gap: 3px;
+    height: 17px;
+  }
+  .status-bars i {
+    width: 4px;
+    height: 35%;
+    border-radius: 3px;
+    background: #1f6fff;
+  }
+  .status-bars i:nth-child(2) {
+    height: 65%;
+  }
+  .status-bars i:nth-child(3) {
+    height: 48%;
+  }
+  .status-bars i:nth-child(4) {
+    height: 85%;
+  }
+  .status-bars i:nth-child(5) {
+    height: 72%;
+  }
+  .compact {
+    min-height: 420px;
+  }
+  .compact .visual-grid {
+    min-height: 300px;
+  }
+  @media (max-width: 560px) {
+    .solution-visual {
+      min-height: auto;
+      padding: 0.8rem;
+      border-radius: 18px;
+    }
+    .visual-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      min-height: auto;
+      padding: 1rem 0;
+    }
+    .visual-node,
+    .visual-node:nth-child(4),
+    .visual-node:nth-child(5) {
+      grid-column: auto;
+    }
+    .visual-node:last-child {
+      grid-column: 1 / -1;
+      width: calc(50% - 0.35rem);
+      justify-self: center;
+    }
+    .visual-node::after {
+      display: none;
+    }
+    .visual-status {
+      padding: 0.7rem;
+    }
+    .visual-topbar p {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+---
+const { current = 1, total = 1 } = Astro.props;
+---
+
+{
+  total > 1 && (
+    <nav aria-label="Sayfalama">
+      <span>
+        Sayfa {current} / {total}
+      </span>
+    </nav>
+  )
+}

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FAQAccordion from '../components/ui/FAQAccordion.astro';
+import CTASection from '../components/ui/CTASection.astro';
+import { faqs } from '../data/faqs';
+const sections = [
+  [
+    'Netsis ERP nedir?',
+    'Finans, stok, satış, satın alma ve üretim verilerini bütünleşik iş akışlarında yöneten kurumsal kaynak planlama yapısıdır.',
+  ],
+  [
+    'Kimler için uygundur?',
+    'Operasyonlarını merkezi veriyle yönetmek isteyen KOBİ, üretim, dağıtım ve hizmet işletmeleri için uygundur.',
+  ],
+  [
+    'Kurulum ve devreye alma',
+    'İşletme süreçleri, kullanıcı rolleri, istemciler ve geçiş takvimi analiz edilerek kontrollü kurulum yapılır.',
+  ],
+  [
+    'SQL Server altyapısı',
+    'Veritabanı kapasitesi, bakım planları, indeksler, yetkiler ve geri dönüş modeli birlikte tasarlanır.',
+  ],
+  [
+    'Sunucu gereksinimleri',
+    'Kullanıcı sayısı, veri hacmi ve eş zamanlı iş yüküne göre fiziksel veya sanal sunucu boyutlandırılır.',
+  ],
+  [
+    'Kullanıcı ve yetki yönetimi',
+    'Görev ayrılığına uygun roller ve en az yetki yaklaşımı uygulanır.',
+  ],
+  [
+    'Yedekleme ve güvenlik',
+    'Düzenli SQL yedekleri, dış kopya, geri dönüş testleri ve güvenli uzak erişim sağlanır.',
+  ],
+  [
+    'Bakım ve güncelleme',
+    'Güncellemeler bağımlılıklar incelenerek, yedek alınarak ve planlı bakım penceresinde uygulanır.',
+  ],
+  ['Uzak destek', 'VPN ve kontrollü erişim yöntemleriyle kayıtlı teknik destek sağlanır.'],
+  ['Raporlama', 'İş kararlarını destekleyen verinin doğruluğu ve rapor performansı iyileştirilir.'],
+  [
+    'Performans optimizasyonu',
+    'Sunucu kaynakları, sorgular, disk gecikmesi ve veritabanı bakımı birlikte değerlendirilir.',
+  ],
+  [
+    'Netsis destek süreci',
+    'Talep kaydı, önceliklendirme, müdahale, doğrulama ve dokümantasyon adımları izlenir.',
+  ],
+  [
+    'İşletmelere sağladığı avantajlar',
+    'Merkezi veri, daha görünür süreçler, tutarlı yetkilendirme ve güvenilir raporlama sağlar.',
+  ],
+];
+---
+
+<BaseLayout
+  title="Netsis ERP Destek ve SQL Altyapısı | DincerTech"
+  description="İzmir Netsis desteği, SQL Server, kurulum, yedekleme, bakım ve performans hizmetleri."
+  ><section class="section grid-bg">
+    <div class="container">
+      <span class="eyebrow">DincerTech ERP Çözümleri</span><h1 class="title">
+        Netsis ERP altyapınızı güvenli ve sürdürülebilir yönetin.
+      </h1><p class="intro">
+        Kurulumdan SQL optimizasyonuna, yetkilendirmeden yedeklemeye kadar ERP sisteminin teknik
+        yaşam döngüsünü yönetiyoruz.
+      </p>
+    </div>
+  </section><section class="section">
+    <div class="container blocks">
+      {
+        sections.map((s, i) => (
+          <article class="card">
+            <>
+              <span class="eyebrow">{String(i + 1).padStart(2, '0')}</span>
+              <h2>{s[0]}</h2>
+              <p class="muted">{s[1]}</p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </section><section class="section alt">
+    <div class="container narrow">
+      <h2 class="section-title">Sık sorulan sorular</h2><FAQAccordion
+        items={faqs.filter((f) => ['netsis', 'remote', 'backup'].includes(f.id))}
+      />
+    </div>
+  </section><CTASection /></BaseLayout
+><style>
+  .title {
+    max-width: 950px;
+  }
+  .intro {
+    max-width: 780px;
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+  }
+  .blocks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .alt {
+    background: var(--background-secondary);
+  }
+  .narrow {
+    max-width: 850px;
+  }
+</style>

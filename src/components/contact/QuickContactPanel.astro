@@ -1,0 +1,60 @@
+---
+import { MessageCircle, Phone, ArrowUp } from '@lucide/astro';
+import { company } from '../../data/company';
+const wa = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(company.whatsappMessage)}`;
+---
+
+<aside class="quick desktop" aria-label="Hızlı iletişim">
+  <a class="whatsapp" href={wa} title="WhatsApp ile yazın" aria-label="WhatsApp ile yazın"
+    ><MessageCircle size={19} /></a
+  >
+  <a href={`tel:${company.phone}`} title="Bizi arayın" aria-label="Bizi arayın"
+    ><Phone size={18} /></a
+  >
+  <a href="#top" title="Sayfa başına dön" aria-label="Sayfa başına dön"><ArrowUp size={18} /></a>
+</aside>
+<style>
+  .quick {
+    position: fixed;
+    right: 16px;
+    top: 45%;
+    z-index: 50;
+    display: grid;
+    overflow: hidden;
+    color: #0b1b37;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #dce5f0;
+    border-radius: 12px;
+    box-shadow: 0 16px 38px rgba(6, 22, 47, 0.13);
+    backdrop-filter: blur(14px);
+  }
+  .quick a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 48px;
+    color: #334966;
+    border-bottom: 1px solid #e3eaf3;
+    transition:
+      color 0.18s ease,
+      background 0.18s ease,
+      transform 0.18s ease;
+  }
+  .quick a:last-child {
+    border-bottom: 0;
+  }
+  .quick a:hover,
+  .quick a:focus-visible {
+    color: #145ee8;
+    background: #edf5ff;
+  }
+  .quick a:hover svg {
+    transform: translateY(-1px);
+  }
+  .quick svg {
+    transition: transform 0.18s ease;
+  }
+  .quick .whatsapp {
+    color: #15965d;
+  }
+</style>

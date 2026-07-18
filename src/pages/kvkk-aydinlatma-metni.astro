@@ -1,0 +1,35 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+const sections = [
+  [
+    'Veri sorumlusu',
+    'Kişisel verileriniz veri sorumlusu sıfatıyla DincerTech tarafından işlenebilir.',
+  ],
+  [
+    'Kişisel veriler',
+    'Kimlik ve iletişim bilgileri ile talep içeriği, sizin doğrudan iletmeniz halinde toplanır.',
+  ],
+  [
+    'İşleme amacı ve hukuki sebep',
+    'Talebin sonuçlandırılması, sözleşme öncesi süreçler, hizmet sunumu ve meşru menfaat kapsamında işlenebilir.',
+  ],
+  [
+    'Aktarım',
+    'Yasal zorunluluklar ve hizmetin teknik olarak yürütülmesi dışında üçüncü taraflarla paylaşım yapılmaz.',
+  ],
+  [
+    'Saklama',
+    'Veriler işleme amacı ve yasal yükümlülüklerin gerektirdiği makul süre boyunca tutulur.',
+  ],
+  [
+    'Başvuru hakları',
+    'Verilerinizin işlenip işlenmediğini öğrenme, düzeltme, silme ve ilgili diğer haklar için e-posta ile başvurabilirsiniz.',
+  ],
+];
+---
+
+<LegalPage
+  title="KVKK Aydınlatma Metni"
+  description="DincerTech KVKK kapsamında kişisel veri işleme bilgilendirmesi."
+  sections={sections}
+/>

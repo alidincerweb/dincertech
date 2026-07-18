@@ -1,0 +1,196 @@
+---
+import { ArrowUpRight, Mail, Phone, MapPin } from '@lucide/astro';
+import BrandMark from './BrandMark.astro';
+import { company } from '../../data/company';
+import { services } from '../../data/services';
+---
+
+<footer class="new-footer">
+  <div class="ui-container footer-lead" data-reveal="up">
+    <div>
+      <span>Bir sonraki teknoloji adımınız</span><h2>
+        Altyapınızı birlikte daha güçlü, güvenli ve yönetilebilir kılalım.
+      </h2>
+    </div><a href="/iletisim">Projeyi konuşalım <ArrowUpRight /></a>
+  </div>
+  <div class="ui-container footer-grid">
+    <div class="footer-brand">
+      <BrandMark inverse /><p>{company.description}</p><span
+        >İzmir'den Türkiye genelinde kurumsal teknoloji çözümleri.</span
+      >
+    </div>
+    <div>
+      <h3>Kurumsal</h3><a href="/hakkimizda">Hakkımızda</a><a href="/projeler">Projeler</a><a
+        href="/blog">Bilgi Merkezi</a
+      ><a href="/iletisim">İletişim</a>
+    </div>
+    <div>
+      <h3>Uzmanlıklar</h3>{
+        services
+          .slice(0, 6)
+          .map((service) => <a href={`/hizmetler/${service.slug}`}>{service.shortTitle}</a>)
+      }
+    </div>
+    <div>
+      <h3>İletişim</h3><a class="contact" href={`tel:${company.phone}`}
+        ><Phone size={16} />{company.phoneDisplay}</a
+      ><a class="contact" href={`mailto:${company.email}`}><Mail size={16} />{company.email}</a
+      ><span class="contact"><MapPin size={16} />{company.address}</span><small
+        >{company.workingHours}</small
+      >
+    </div>
+  </div>
+  <div class="ui-container legal">
+    <span>© {new Date().getFullYear()} DincerTech. Tüm hakları saklıdır.</span><nav>
+      <a href="/gizlilik-politikasi">Gizlilik</a><a href="/kvkk-aydinlatma-metni">KVKK</a><a
+        href="/cerez-politikasi">Çerezler</a
+      ><a href="/kullanim-kosullari">Koşullar</a>
+    </nav>
+  </div>
+</footer>
+<style>
+  .new-footer {
+    color: #fff;
+    background: #07111f;
+    border-top: 1px solid #1a2b42;
+  }
+  .footer-lead {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 48px;
+    padding-block: 88px 72px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .footer-lead span {
+    color: #68a3fb;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer-lead h2 {
+    max-width: 900px;
+    margin: 16px 0 0;
+    font-size: clamp(34px, 4vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+  }
+  .footer-lead > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    color: #07111f;
+    background: #fff;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+  .footer-lead > a:hover {
+    color: #145ee8;
+    background: #f3f7fd;
+    transform: translateY(-1px);
+  }
+  .footer-lead > a svg {
+    transition: transform 0.2s ease;
+  }
+  .footer-lead > a:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 0.65fr 1fr 1fr;
+    gap: 64px;
+    padding-block: 72px;
+  }
+  .footer-brand p {
+    max-width: 390px;
+    margin: 28px 0 12px;
+    color: #aab7c8;
+  }
+  .footer-brand > span {
+    color: #718198;
+    font-size: 13px;
+  }
+  .footer-grid h3 {
+    margin: 0 0 20px;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .footer-grid > div > a,
+  .footer-grid > div > span,
+  .footer-grid small {
+    display: block;
+    margin: 10px 0;
+    color: #93a3b8;
+    font-size: 13px;
+  }
+  .footer-grid a:hover {
+    color: #fff;
+  }
+  .footer-grid a {
+    transition:
+      color 0.18s ease,
+      transform 0.18s ease;
+  }
+  .footer-grid a:hover {
+    transform: translateX(2px);
+  }
+  .footer-grid .contact {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #718198;
+    font-size: 12px;
+  }
+  .legal nav {
+    display: flex;
+    gap: 24px;
+  }
+  .legal a:hover {
+    color: #fff;
+  }
+  @media (max-width: 900px) {
+    .footer-lead {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .footer-lead > a {
+      justify-self: start;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 540px) {
+    .footer-lead {
+      padding-block: 64px 48px;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-block: 56px;
+    }
+    .legal {
+      display: grid;
+    }
+    .legal nav {
+      flex-wrap: wrap;
+      gap: 12px 20px;
+    }
+  }
+</style>

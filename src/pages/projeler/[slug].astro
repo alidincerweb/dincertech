@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import CTASection from '../../components/ui/CTASection.astro';
+import { projects, type Project } from '../../data/projects';
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props as { project: Project };
+---
+
+<BaseLayout title={project.seoTitle} description={project.seoDescription}
+  ><section class="section grid-bg">
+    <div class="container">
+      <Breadcrumbs
+        items={[{ label: 'Projeler', href: '/projeler' }, { label: project.title }]}
+      /><span class="eyebrow">{project.category}</span><h1 class="title">{project.title}</h1><p
+        class="intro"
+      >
+        {project.shortDescription}
+      </p>
+    </div>
+  </section><section class="section">
+    <div class="container prose">
+      <h2>Proje kapsamı</h2><p>{project.description}</p><h2>Karşılaşılan ihtiyaçlar</h2><ul>
+        {project.challenges.map((x) => <li>{x}</li>)}
+      </ul><h2>Uygulanan çözüm</h2><p>{project.solution}</p><h2>Kullanılan teknolojiler</h2>{
+        project.technologies.map((x) => <span class="tag">{x}</span>)
+      }<h2>Sağlanan faydalar</h2><ul>{project.benefits.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section><CTASection /></BaseLayout
+><style>
+  .title {
+    max-width: 950px;
+  }
+  .intro {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+  }
+  .tag {
+    margin-right: 0.5rem;
+  }
+</style>

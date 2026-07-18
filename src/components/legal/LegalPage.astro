@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { company } from '../../data/company';
+const { title, description, sections } = Astro.props;
+---
+
+<BaseLayout title={`${title} | DincerTech`} description={description}
+  ><section class="section grid-bg">
+    <div class="container prose">
+      <span class="eyebrow">Yasal bilgilendirme</span><h1 class="title">{title}</h1><p
+        class="muted"
+      >
+        Son güncelleme: 17 Temmuz 2026
+      </p>{
+        sections.map((s: any) => (
+          <section>
+            <>
+              <h2>{s[0]}</h2>
+              <p>{s[1]}</p>
+            </>
+          </section>
+        ))
+      }<h2>İletişim</h2><p>
+        {company.name} · {company.address} · <a href={`mailto:${company.email}`}>{company.email}</a>
+      </p>
+    </div>
+  </section></BaseLayout
+>

@@ -1,0 +1,113 @@
+---
+import {
+  ArrowUpRight,
+  Earth,
+  Mail,
+  Database,
+  Headphones,
+  Cctv,
+  Network,
+  Server,
+  ShieldCheck,
+} from '@lucide/astro';
+const { service } = Astro.props;
+const icons = {
+  globe: Earth,
+  mail: Mail,
+  database: Database,
+  headphones: Headphones,
+  camera: Cctv,
+  network: Network,
+  server: Server,
+  shield: ShieldCheck,
+};
+const Icon = icons[service.icon as keyof typeof icons] ?? Earth;
+---
+
+<article class="service-card">
+  <div class="service-top">
+    <span class="service-icon"><Icon size={24} stroke-width={1.8} /></span><ArrowUpRight
+      class="top-arrow"
+      size={20}
+    />
+  </div>
+  <h3>{service.shortTitle}</h3><p>{service.shortDescription}</p>
+  <a href={`/hizmetler/${service.slug}`}>Detayları İncele <ArrowUpRight size={16} /></a>
+</article>
+<style>
+  .service-card {
+    display: flex;
+    min-height: 292px;
+    flex-direction: column;
+    padding: 1.75rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-light);
+    box-shadow: var(--shadow-md);
+  }
+  .service-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  .service-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    color: var(--primary);
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+  }
+  .top-arrow {
+    color: #94a3b8;
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+  .service-card:hover .service-icon {
+    transform: scale(1.08);
+  }
+  .service-card:hover .top-arrow {
+    color: var(--primary);
+    transform: translate(3px, -3px);
+  }
+  .service-card h3 {
+    margin: 1.25rem 0 0.55rem;
+    color: var(--text);
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+  .service-card p {
+    margin: 0 0 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .service-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    color: var(--primary);
+    font-size: 0.88rem;
+    font-weight: 750;
+  }
+  .service-card a svg {
+    transition: transform 0.25s ease;
+  }
+  .service-card:hover a svg {
+    transform: translateX(4px);
+  }
+</style>

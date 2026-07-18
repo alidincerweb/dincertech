@@ -1,0 +1,24 @@
+---
+const { eyebrow, title, description, center = false } = Astro.props;
+---
+
+<header class:list={['heading', center && 'center']}>
+  <span class="eyebrow">{eyebrow}</span><h1 class="section-title">{title}</h1>{
+    description && <p class="muted">{description}</p>
+  }
+</header><style>
+  .heading {
+    max-width: 760px;
+    margin-bottom: 2.6rem;
+  }
+  .heading.center {
+    text-align: center;
+    margin-inline: auto;
+  }
+  .heading h1 {
+    margin: 0.7rem 0 1rem;
+  }
+  .heading p {
+    font-size: 1.05rem;
+  }
+</style>

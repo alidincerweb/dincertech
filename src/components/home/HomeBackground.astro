@@ -1,0 +1,205 @@
+<div class="dt-home-canvas">
+  <div class="dt-home-background" aria-hidden="true">
+    <div class="dt-home-grid"></div>
+    <div class="dt-home-aurora"></div>
+    <div class="dt-home-network">
+      <svg class="dt-home-network-left" viewBox="0 0 420 500" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M8 74 118 142 64 248 178 326 122 456"></path>
+          <path d="M118 142 234 82 304 184 178 326 350 412"></path>
+          <path d="M64 248 18 358M304 184l98 72M178 326l-56 130"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="8" cy="74" r="3"></circle><circle cx="118" cy="142" r="4"></circle>
+          <circle cx="64" cy="248" r="3"></circle><circle cx="178" cy="326" r="4"></circle>
+          <circle cx="234" cy="82" r="3"></circle><circle cx="304" cy="184" r="4"></circle>
+          <circle cx="350" cy="412" r="3"></circle><circle cx="402" cy="256" r="3"></circle>
+        </g>
+      </svg>
+      <svg class="dt-home-network-right" viewBox="0 0 460 500" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M452 42 342 118 414 216 286 292 358 448"></path>
+          <path d="M342 118 218 58 142 178 286 292 94 402"></path>
+          <path d="M414 216l38 126M142 178 24 242M286 292l72 156"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="452" cy="42" r="3"></circle><circle cx="342" cy="118" r="4"></circle>
+          <circle cx="414" cy="216" r="3"></circle><circle cx="286" cy="292" r="4"></circle>
+          <circle cx="218" cy="58" r="3"></circle><circle cx="142" cy="178" r="4"></circle>
+          <circle cx="94" cy="402" r="3"></circle><circle cx="24" cy="242" r="3"></circle>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="dt-home-content"><slot /></div>
+</div>
+
+<style>
+  .dt-home-canvas {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background:
+      linear-gradient(132deg, rgba(255, 255, 255, 0.98), rgba(243, 248, 254, 0.72) 48%, #fff 76%),
+      #fff;
+  }
+  .dt-home-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .dt-home-grid,
+  .dt-home-aurora,
+  .dt-home-network {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .dt-home-grid {
+    background-image:
+      linear-gradient(rgba(42, 105, 187, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 105, 187, 0.06) 1px, transparent 1px),
+      radial-gradient(circle, rgba(36, 103, 192, 0.085) 1px, transparent 1.4px);
+    background-size:
+      64px 64px,
+      64px 64px,
+      24px 24px;
+    mask-image:
+      radial-gradient(ellipse 46% 26% at 7% 7%, #000 0%, transparent 78%),
+      radial-gradient(ellipse 38% 20% at 52% 31%, #000 0%, transparent 80%),
+      radial-gradient(ellipse 38% 24% at 96% 82%, #000 0%, transparent 76%);
+    opacity: 0.92;
+  }
+  .dt-home-aurora {
+    inset: -16px;
+    background:
+      radial-gradient(ellipse 470px 370px at 76% 9%, rgba(94, 164, 255, 0.34), transparent 74%),
+      radial-gradient(ellipse 25% 15% at 10% 4%, rgba(185, 218, 255, 0.13), transparent 74%),
+      radial-gradient(ellipse 44% 10% at 54% 29%, rgba(74, 151, 241, 0.055), transparent 74%);
+    animation: dt-home-aurora-shift 24s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  .dt-home-network {
+    color: rgba(35, 108, 205, 0.42);
+  }
+  .dt-home-network svg {
+    position: absolute;
+    width: clamp(350px, 28vw, 480px);
+    opacity: 0.2;
+  }
+  .dt-home-network-left {
+    top: 90px;
+    left: -140px;
+  }
+  .dt-home-network-right {
+    top: 110px;
+    right: -150px;
+  }
+  .dt-home-content {
+    position: relative;
+    z-index: 1;
+  }
+  .dt-home-content :global(.hero-shell) {
+    background: transparent;
+    isolation: isolate;
+  }
+  .dt-home-content :global(.hero-shell)::after {
+    position: absolute;
+    right: 8%;
+    bottom: 118px;
+    left: 8%;
+    z-index: -1;
+    height: 210px;
+    background: radial-gradient(ellipse at center, rgba(96, 164, 250, 0.16), transparent 72%);
+    content: '';
+    pointer-events: none;
+  }
+  .dt-home-content :global(.service-gallery),
+  .dt-home-content :global(.sector-section),
+  .dt-home-content :global(.operating) {
+    position: relative;
+  }
+  .dt-home-content :global(.service-gallery)::before,
+  .dt-home-content :global(.sector-section)::before,
+  .dt-home-content :global(.operating)::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+    height: 48px;
+    background:
+      linear-gradient(
+          90deg,
+          transparent,
+          rgba(74, 133, 207, 0.16) 28%,
+          rgba(74, 133, 207, 0.16) 72%,
+          transparent
+        )
+        top / 100% 1px no-repeat,
+      radial-gradient(circle, rgba(63, 126, 207, 0.14) 1px, transparent 1.25px) center / 22px 22px;
+    mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    opacity: 0.34;
+    content: '';
+    pointer-events: none;
+  }
+  @keyframes dt-home-aurora-shift {
+    from {
+      transform: translate3d(-3px, -2px, 0);
+    }
+    to {
+      transform: translate3d(8px, 6px, 0);
+    }
+  }
+  @media (min-width: 761px) and (max-width: 1100px) {
+    .dt-home-grid {
+      opacity: 0.52;
+    }
+    .dt-home-aurora {
+      opacity: 0.78;
+    }
+    .dt-home-network {
+      opacity: 0.32;
+    }
+  }
+  @media (min-width: 1280px) {
+    .dt-home-network-left {
+      opacity: 0.16;
+    }
+    .dt-home-network-right {
+      opacity: 0.24;
+    }
+  }
+  @media (max-width: 760px) {
+    .dt-home-grid {
+      background-size:
+        72px 72px,
+        72px 72px,
+        32px 32px;
+      opacity: 0.42;
+    }
+    .dt-home-aurora {
+      background:
+        radial-gradient(ellipse 58% 16% at 82% 7%, rgba(62, 141, 242, 0.09), transparent 74%),
+        radial-gradient(ellipse 42% 12% at 8% 3%, rgba(185, 218, 255, 0.09), transparent 76%);
+      animation: none;
+    }
+    .dt-home-network {
+      display: none;
+    }
+    .dt-home-content :global(.service-gallery)::before,
+    .dt-home-content :global(.sector-section)::before,
+    .dt-home-content :global(.operating)::before {
+      height: 40px;
+      opacity: 0.24;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dt-home-aurora {
+      animation: none;
+      transform: none;
+    }
+  }
+</style>

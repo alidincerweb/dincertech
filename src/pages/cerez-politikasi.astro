@@ -1,0 +1,31 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+const sections = [
+  [
+    'Çerez nedir?',
+    'Çerez ve benzeri yerel depolama teknolojileri, site tercihlerini cihazınızda saklayan küçük kayıtlardır.',
+  ],
+  [
+    'Kullanılan teknolojiler',
+    'Site, çerez tercihinin yeniden sorulmaması için localStorage üzerinde gerekli bir tercih kaydı tutar.',
+  ],
+  [
+    'Analitik ve reklam',
+    'Başlangıç yapısında üçüncü taraf reklam veya davranışsal izleme betiği kullanılmaz.',
+  ],
+  [
+    'Tercih yönetimi',
+    'Bildirim üzerinden kabul, ret veya gerekli tercih seçilebilir. Tarayıcı verilerini temizleyerek bildirimi yeniden görüntüleyebilirsiniz.',
+  ],
+  [
+    'Değişiklikler',
+    'Yeni bir analiz aracı eklendiğinde bu politika ve onay mekanizması güncellenmelidir.',
+  ],
+];
+---
+
+<LegalPage
+  title="Çerez Politikası"
+  description="DincerTech çerez ve yerel depolama tercihleri hakkında bilgi."
+  sections={sections}
+/>
